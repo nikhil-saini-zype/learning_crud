@@ -8,9 +8,9 @@ const reportWorkerPlugin: FastifyPluginAsync = async (server: FastifyInstance) =
     server.decorate('reportJobQueue', reportJobQueue);
     server.log.info('Report job queue started.');
 
-    server.addHook('onClose', async (instance) => {
-        instance.log.info('Closing report job queue.');
-        await instance.reportJobQueue.close();
+    server.addHook('onClose', async (server: FastifyInstance) => {
+        server.log.info('Closing report job queue.');
+        await server.reportJobQueue.close();
     });
 };
 

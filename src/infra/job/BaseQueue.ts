@@ -1,7 +1,7 @@
-import { Queue } from "bullmq";
-import { TAny } from "../../types/common.js";
-import { JobTypes } from "./job.types.js";
-import { redisConfig } from "../../plugin/index.js";
+import { Queue } from 'bullmq';
+import { TAny } from '../../types/common.js';
+import { JobTypes } from './job.types.js';
+import { redisConfig } from '../../plugin/index.js';
 
 export class BaseQueue {
     private queue: Queue;

@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { buildServer } from './server.js';
 import { appLogger } from './logger.js';
+import { closeDatabases } from './data/initializeDatabases.js';
 
 async function startServer() {
     const server = await buildServer();
@@ -21,6 +22,7 @@ async function startServer() {
         process.on(signal, async () => {
             server.log.info({ signal }, `Received ${signal}, shutting down gracefully.`);
             try {
+                closeDatabases(server);
                 await server.close();
                 server.log.info('Server closed successfully.');
                 process.exit(0);

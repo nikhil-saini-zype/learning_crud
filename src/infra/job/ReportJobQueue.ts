@@ -1,5 +1,5 @@
-import { BaseQueue } from "./BaseQueue.js";
-import { JobTypes } from "./job.types.js";
+import { BaseQueue } from './BaseQueue.js';
+import { JobTypes } from './job.types.js';
 
 export class ReportJobQueue extends BaseQueue {
     constructor() {

@@ -1,6 +1,6 @@
 import fp from 'fastify-plugin';
 import { Ajv } from 'ajv';
-import { FastifyInstance, FastifyPluginAsync } from 'fastify';
+import type { FastifyInstance, FastifyPluginAsync } from 'fastify';
 import { Type, Static } from 'typebox';
 import type { Redis }  from 'ioredis';
 
@@ -19,7 +19,12 @@ const ConfigSchema = Type.Object(
         NODE_ENV: Type.String(),
         REDIS_HOST: Type.String(),
         REDIS_PORT: Type.String(),
-        REDIS_PASSWORD: Type.String()
+        REDIS_PASSWORD: Type.String(),
+        ENCRYPTION_SECRET: Type.String(),
+        JWT_SECRET: Type.String(),
+        MONGODB_URL: Type.String(),
+        MONGODB_NAME: Type.String(),
+        POSTGRES_DB_URL: Type.String()
     },
     {
         additionalProperties: false

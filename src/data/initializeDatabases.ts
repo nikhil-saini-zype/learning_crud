@@ -1,0 +1,53 @@
+import mongoose from 'mongoose';
+import type { Db } from 'mongodb';
+import type { FastifyInstance } from 'fastify';
+import { NodeEnvEnum } from '../types/common.js';
+import { PrismaClient } from './models/prisma/generated/prisma-client-auth/index.js';
+
+let mongodbMongoose: Db | null = null;
+let authPostgresPrismaClient: PrismaClient | null = null;
+
+export async function initializeDatabases(server: FastifyInstance): Promise<void> {
+    if(!server) {
+        throw new Error('Server is not initialized.');
+    }
+
+    const prismaLogs: ('query' | 'info' | 'warn' | 'error')[] =
+        server.config.NODE_ENV === NodeEnvEnum.DEVELOPMENT
+        ? ['query', 'error', 'warn', 'info']
+        : ['error', 'warn'];
+    if(!authPostgresPrismaClient) {
+        authPostgresPrismaClient = new PrismaClient({
+            log: prismaLogs,
+        });
+    }
+
+    try {
+        await authPostgresPrismaClient.$connect();
+        server.log.info('Prisma connected.');
+
+        await mongoose.connect(server.config.MONGODB_URL, {
+            dbName: server.config.MONGODB_NAME
+        });
+        server.log.info('MongoDb server connected.');
+
+        mongodbMongoose = mongoose.connection.db!;
+    } catch(error) {
+        server.log.error(error, 'Error in initialize database function.');
+        throw error;
+    }
+}
+
+export function closeDatabases(server: FastifyInstance): void {
+    try {
+        mongoose.disconnect();
+
+        if(authPostgresPrismaClient) {
+            authPostgresPrismaClient.$disconnect();
+        }
+
+        server.log.info('Databse connections closed.');
+    } catch(error) {
+        server.log.error(error, 'Error while closing databases.');
+    }
+}

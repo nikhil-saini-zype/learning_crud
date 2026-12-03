@@ -1,0 +1,22 @@
+import fp from 'fastify-plugin';
+import { FastifyInstance } from 'fastify';
+import { FastifyAdapter } from '@bull-board/fastify';
+import { createBullBoard } from '@bull-board/api';
+import { BullMQAdapter } from '@bull-board/api/bullMQAdapter';
+
+export const bullBoardPlugin = async (server: FastifyInstance) => {
+    const serverAdapter = new FastifyAdapter();
+    const reportQueue = server.reportJobQueue.getQueue();
+
+    createBullBoard({
+        queues: [new BullMQAdapter(reportQueue)],
+        serverAdapter
+    });
+
+    serverAdapter.setBasePath('/admin/queues');
+    await server.register(serverAdapter.registerPlugin(), {
+        prefix: '/admin/queues'
+    });
+};
+
+export default fp(bullBoardPlugin);

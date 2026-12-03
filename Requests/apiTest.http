@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:4000
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Valid Echo Request
+POST {{baseUrl}}/api/echo
+Content-Type: application/json
+
+{
+    "message": "Fastify + TS",
+    "count": 2
+}
+
+### Validation Error Check
+POST {{baseUrl}}/api/echo
+Content-Type: application/json
+
+{
+    "message": ""
+}

@@ -1,0 +1,43 @@
+import { RouteOptions, HTTPMethods, FastifyPluginAsync, FastifyInstance, FastifyRequest } from "fastify";
+import { HealthResponseSchema, EchoBodySchema, EchoReturnSchema, TEchoBodySchema } from "./types/healthTypes.js";
+
+const healthRoutes: RouteOptions[] = [
+    {
+        method: 'GET' as HTTPMethods,
+        url: '/health',
+        schema: {
+            response: {
+                200: HealthResponseSchema
+            }
+        },
+        preHandler: [],
+        handler: async () => {
+            return {
+                status: 'ok' as const,
+                timestamp: new Date().toISOString(),
+                uptime: process.uptime()
+            }
+        }
+    },
+    {
+        method: 'POST' as HTTPMethods,
+        url: '/api/echo',
+        schema: {
+            body: EchoBodySchema,
+            response: {
+                200: EchoReturnSchema
+            }
+        },
+        preHandler: [],
+        handler: async (request: FastifyRequest) => {
+            const { message, count = 1 } = request.body as TEchoBodySchema;
+            return { received: message, count };
+        }
+    }
+];
+
+export const healthRouter: FastifyPluginAsync = async (server: FastifyInstance) => {
+    healthRoutes.forEach((route: RouteOptions) => {
+        server.route(route);
+    });
+};

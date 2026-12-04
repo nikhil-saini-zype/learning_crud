@@ -22,12 +22,12 @@ async function startServer() {
         process.on(signal, async () => {
             server.log.info({ signal }, `Received ${signal}, shutting down gracefully.`);
             try {
-                closeDatabases(server);
                 await server.close();
+                closeDatabases(server);
                 server.log.info('Server closed successfully.');
                 process.exit(0);
             } catch(error) {
-                server.log.error(error, `Error during server shutdown.`);
+                server.log.error(error, 'Error during server shutdown.');
                 process.exit(1);
             }
         });

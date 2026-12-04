@@ -20,6 +20,7 @@ const ConfigSchema = Type.Object(
         REDIS_HOST: Type.String(),
         REDIS_PORT: Type.String(),
         REDIS_PASSWORD: Type.String(),
+        REDIS_RETRY_IN_MILLISECONDS: Type.String(),
         ENCRYPTION_SECRET: Type.String(),
         JWT_SECRET: Type.String(),
         MONGODB_URL: Type.String(),
@@ -29,7 +30,7 @@ const ConfigSchema = Type.Object(
     {
         additionalProperties: false
     }
-)
+);
 type TCongigSchema = Static<typeof ConfigSchema>;
 
 const validate = ajv.compile(ConfigSchema);
@@ -40,8 +41,8 @@ if(!valid) throw new Error(`Config Validation failed - ${JSON.stringify(validate
 export const processConfig: TCongigSchema = Object.assign({}, process.env) as TCongigSchema;
 
 const configPlugin: FastifyPluginAsync = async (server: FastifyInstance) => {
-    server.decorate('config', processConfig)
-}
+    server.decorate('config', processConfig);
+};
 
 declare module 'fastify' {
     interface FastifyInstance {

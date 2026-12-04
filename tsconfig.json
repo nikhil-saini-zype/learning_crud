@@ -11,6 +11,10 @@
         "forceConsistentCasingInFileNames": true,
         "resolveJsonModule": true
     },
-    "include": ["src"],
-    "exclude": ["node_modules", "dist"]
+    "include": [
+        "src/**/*.ts",
+        "src/**/*.js",
+        "src/data/models/prisma/generated/**/*"
+    ],
+    "exclude": ["node_modules", "dist", "**/*.http"]
 }

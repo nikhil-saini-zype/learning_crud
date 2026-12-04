@@ -1,5 +1,5 @@
-import { RouteOptions, HTTPMethods, FastifyPluginAsync, FastifyInstance, FastifyRequest } from "fastify";
-import { HealthResponseSchema, EchoBodySchema, EchoReturnSchema, TEchoBodySchema } from "./types/healthTypes.js";
+import { RouteOptions, HTTPMethods, FastifyPluginAsync, FastifyInstance, FastifyRequest } from 'fastify';
+import { HealthResponseSchema, EchoBodySchema, EchoReturnSchema, TEchoBodySchema } from './types/healthTypes.js';
 
 const healthRoutes: RouteOptions[] = [
     {

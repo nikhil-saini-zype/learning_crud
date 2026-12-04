@@ -1,10 +1,10 @@
 import mongoose from 'mongoose';
-import type { Db } from 'mongodb';
 import type { FastifyInstance } from 'fastify';
 import { NodeEnvEnum } from '../types/common.js';
 import { PrismaClient } from './models/prisma/generated/prisma-client-auth/index.js';
+import { redisConfig } from '../plugin/index.js';
+import { cacheService } from '../infra/cache/CacheService.js';
 
-let mongodbMongoose: Db | null = null;
 let authPostgresPrismaClient: PrismaClient | null = null;
 
 export async function initializeDatabases(server: FastifyInstance): Promise<void> {
@@ -31,10 +31,17 @@ export async function initializeDatabases(server: FastifyInstance): Promise<void
         });
         server.log.info('MongoDb server connected.');
 
-        mongodbMongoose = mongoose.connection.db!;
+        mongoose.connection.db!;
     } catch(error) {
         server.log.error(error, 'Error in initialize database function.');
         throw error;
+    }
+
+    try {
+        server.log.info(redisConfig, 'Redis config.');
+        await cacheService.connect(redisConfig);
+    } catch(error) {
+        server.log.warn(error, 'Redis connection failed, Continuing without cache.');
     }
 }
 

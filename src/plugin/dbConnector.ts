@@ -1,5 +1,5 @@
 import fp from 'fastify-plugin';
-import { FastifyInstance } from "fastify";
+import { FastifyInstance } from 'fastify';
 import { initializeDatabases } from '../data/initializeDatabases.js';
 
 const dbConnector = async (server: FastifyInstance) => {

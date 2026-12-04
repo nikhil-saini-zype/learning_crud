@@ -1,6 +1,6 @@
 import { FastifyInstance, FastifyPluginAsync, FastifyError } from 'fastify';
 import { constants as httpConstants } from 'http2';
-import { healthRouter } from "./healthRoutes.js";
+import { healthRouter } from './healthRoutes.js';
 import { StatusEnum, ErrorCodeEnum } from './types/common.js';
 
 const mainRouter: FastifyPluginAsync = async (server: FastifyInstance) => {
@@ -29,6 +29,6 @@ const mainRouter: FastifyPluginAsync = async (server: FastifyInstance) => {
 
         return reply.status(httpResponseCode).send(errorResponse);
     })
-}
+};
 
 export default mainRouter;

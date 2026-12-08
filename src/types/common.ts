@@ -14,6 +14,45 @@ export enum StatusEnum {
     FAILURE = 'FAILURE'
 }
 
+export enum SystemRoleEnum {
+    USER = 'USER',
+    SUPER_ADMIN = 'SUPER_ADMIN'
+}
+
+export enum OrgRoleEnum {
+    OWMER = 'OWNER',
+    ADMIN = 'ADMIN',
+    RESPONDER = 'RESPONDER',
+    VIEWER = 'VIEWER'
+}
+
+export enum IncidentStatusEnum {
+    TRIGGERED = 'TRIGGERED',
+    DEDUPLICATED = 'DEDUPLICATED',
+    ESCALATED = 'ESCALATED',
+    COMMENT = 'COMMENT',
+    STATUS_CHANGE = 'STATUS_CHANGE',
+    RUNBOOK_EXECUTED = 'RUNBOOK_EXECUTED'
+}
+
+export enum SeverityEnum {
+    SEV1 = 'SEV1',
+    SEV2 = 'SEV2',
+    SEV3 = 'SEV3',
+    SEV4 = 'SEV4'
+}
+
+export enum RunbookStepTypeEnum {
+    HTTP_CHECK = 'HTTP_CHECK',
+    SHELL_COMMAND = 'SHELL_COMMAND',
+    MANUAL_APPROVAL = 'MANUAL_APPROVAL'
+}
+
+export enum AlertSoucesEnum {
+    DATADOG = 'DATADOG',
+    SENTRY = 'SENTRY'
+}
+
 export enum ErrorCodeEnum {
     AUTHENTICATION_FAILED = 'AUTHENTICATION_FAILED',
     ACCESS_DENIED = 'ACCESS_DENIED',

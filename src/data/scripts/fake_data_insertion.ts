@@ -4,10 +4,10 @@ import crypto from 'crypto';
 import mongoose from 'mongoose';
 import { faker } from '@faker-js/faker';
 
-import { Alerts } from '../data/models/alert.js';
-import { Runbooks } from '../data/models/runbook.js';
-import { AuditLogs } from '../data/models/audit_logs.js';
-import { IncidentTimelines, type ItimelineEntry } from '../data/models/indicent_timelines.js';
+import { Alerts } from '../models/alert.js';
+import { Runbooks } from '../models/runbook.js';
+import { AuditLogs } from '../models/audit_logs.js';
+import { IncidentTimelines, type ItimelineEntry } from '../models/indicent_timelines.js';
 
 import {
     AlertSourcesEnum,
@@ -15,7 +15,7 @@ import {
     OrgRoleEnum,
     RunbookStepTypeEnum,
     SystemRoleEnum
-} from '../types/common.js';
+} from '../../types/common.js';
 
 import {
     PrismaClient,
@@ -24,8 +24,8 @@ import {
     SystemRole,
     Severity,
     IncidentStatus
-} from '../data/models/prisma/generated/prisma-client-auth/index.js';
-import { TOrgMember } from '../data/data.types.js';
+} from '../models/prisma/generated/prisma-client-auth/index.js';
+import { TOrgMember } from '../data.types.js';
 
 const prismaClient = new PrismaClient();
 
@@ -33,11 +33,11 @@ const hashValue = (value: string) =>
     crypto.createHash('sha256').update(value).digest('hex');
 
 const CONFIG = {
-    EXTRA_USERS: 12,
-    ORGS: 3,
+    EXTRA_USERS: 18,
+    ORGS: 5,
     SERVICES_PER_ORG: 4,
     INCIDENTS_PER_SERVICE: 5,
-    AUDIT_LOGS: 25
+    AUDIT_LOGS: 30
 };
 
 const alertSources = Object.values(AlertSourcesEnum);

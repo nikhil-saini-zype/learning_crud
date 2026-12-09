@@ -3,6 +3,7 @@ import { Ajv } from 'ajv';
 import type { FastifyInstance, FastifyPluginAsync } from 'fastify';
 import { Type, Static } from 'typebox';
 import type { Redis }  from 'ioredis';
+import { TUser } from '../types/common.js';
 
 const ajv = new Ajv({
     allErrors: true,
@@ -48,6 +49,10 @@ declare module 'fastify' {
     interface FastifyInstance {
         config: TCongigSchema;
         redis: Redis;
+    }
+
+    interface FastifyRequest {
+        curUser?: TUser;
     }
 }
 

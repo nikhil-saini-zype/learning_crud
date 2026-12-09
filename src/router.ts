@@ -2,9 +2,22 @@ import { FastifyInstance, FastifyPluginAsync, FastifyError } from 'fastify';
 import { constants as httpConstants } from 'http2';
 import { healthRouter } from './healthRoutes.js';
 import { StatusEnum, ErrorCodeEnum } from './types/common.js';
+import { auditTrailMiddleware } from './middleware/auditTrailMiddleware.js';
+import { adminActivityAlertMiddleware } from './middleware/adminActivityAlertMiddleware.js';
+import { authRouter } from './apps/auth/router.js';
 
 const mainRouter: FastifyPluginAsync = async (server: FastifyInstance) => {
+    server.addHook('onResponse', async (request, reply) => {
+        try {
+            await auditTrailMiddleware(request, reply);
+            await adminActivityAlertMiddleware(request, reply);
+        } catch(error) {
+            request.log.error(error, 'Audit trail Middleware failed.');
+        }
+    });
+
     server.register(healthRouter, { prefix: '/' });
+    server.register(authRouter, { prefix: '/api/auth/v1/' });
 
     server.setErrorHandler((error: FastifyError, request, reply) => {
         const inputValidationError = error.code === 'FST_ERR_VALIDATION';

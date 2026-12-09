@@ -19,3 +19,7 @@ Content-Type: application/json
 {
     "message": ""
 }
+
+### GET all users
+
+GET {{baseUrl}}/api/auth/v1/

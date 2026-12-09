@@ -20,19 +20,22 @@ export enum SystemRoleEnum {
 }
 
 export enum OrgRoleEnum {
-    OWMER = 'OWNER',
+    OWNER = 'OWNER',
     ADMIN = 'ADMIN',
     RESPONDER = 'RESPONDER',
     VIEWER = 'VIEWER'
 }
 
-export enum IncidentStatusEnum {
+export enum IncidentEventTypeEnum {
     TRIGGERED = 'TRIGGERED',
     DEDUPLICATED = 'DEDUPLICATED',
+    ACKNOWLEDGED = 'ACKNOWLEDGED',
     ESCALATED = 'ESCALATED',
     COMMENT = 'COMMENT',
     STATUS_CHANGE = 'STATUS_CHANGE',
-    RUNBOOK_EXECUTED = 'RUNBOOK_EXECUTED'
+    RUNBOOK_EXECUTED = 'RUNBOOK_EXECUTED',
+    MITIGATED = 'MITIGATED',
+    RESOLVED = 'RESOLVED'
 }
 
 export enum SeverityEnum {
@@ -48,7 +51,7 @@ export enum RunbookStepTypeEnum {
     MANUAL_APPROVAL = 'MANUAL_APPROVAL'
 }
 
-export enum AlertSoucesEnum {
+export enum AlertSourcesEnum {
     DATADOG = 'DATADOG',
     SENTRY = 'SENTRY'
 }

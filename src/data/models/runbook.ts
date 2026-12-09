@@ -9,8 +9,8 @@ export interface IRunbookStep {
 }
 
 export interface IRunbook extends Document {
-    orgId: string;
-    serviceId: string;
+    orgId: number;
+    serviceId: number;
     name: string;
     triggerSeverities: SeverityEnum[];
     steps: IRunbookStep[];
@@ -34,8 +34,8 @@ const RunbookStepSchema = new Schema(
 
 const RunbookSchema = new Schema(
     {
-        orgId: { type: String, required: true, index: true },
-        serviceId: { type: String, required: true, index: true },
+        orgId: { type: Number, required: true, index: true },
+        serviceId: { type: Number, required: true, index: true },
         name: { type: String, required: true },
         triggerSeverities: {
             type: [{
@@ -55,7 +55,7 @@ const RunbookSchema = new Schema(
     }
 );
 
-export const Runbooks = mongoose.model(
+export const Runbooks = mongoose.model<IRunbook>(
     'Runbooks',
     RunbookSchema
-)
+);

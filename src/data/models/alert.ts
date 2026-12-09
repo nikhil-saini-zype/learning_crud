@@ -1,10 +1,10 @@
 import mongoose, { Schema, Document } from 'mongoose';
-import { AlertSoucesEnum } from '../../types/common.js';
+import { AlertSourcesEnum } from '../../types/common.js';
 
 export interface IAlert extends Document {
-    orgId: string;
+    orgId: number;
     serviceSlug: string;
-    source: AlertSoucesEnum;
+    source: AlertSourcesEnum;
     fingerprint: string;
     rawPayload: unknown;
     ingestedAt: Date;
@@ -12,11 +12,11 @@ export interface IAlert extends Document {
 
 const AlertSchema = new Schema(
     {
-        orgId: { type: String, required: true, index: true },
+        orgId: { type: Number, required: true, index: true },
         serviceSlug: { type: String, required: true },
         source: {
             type: String,
-            enum: Object.values(AlertSoucesEnum),
+            enum: Object.values(AlertSourcesEnum),
             required: true
         },
         fingerprint: { type: String, required: true, index: true },

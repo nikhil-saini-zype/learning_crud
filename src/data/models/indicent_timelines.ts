@@ -1,8 +1,8 @@
 import mongoose, { Schema, Document } from 'mongoose';
-import { IncidentStatusEnum } from '../../types/common.js';
+import { IncidentEventTypeEnum } from '../../types/common.js';
 
 export interface ItimelineEntry {
-    type: IncidentStatusEnum;
+    type: IncidentEventTypeEnum;
     actorUserId: string | null;
     message: string;
     metadata: unknown | null;
@@ -11,8 +11,8 @@ export interface ItimelineEntry {
 }
 
 export interface IIncidentTimeline extends Document {
-    incidentId: string;
-    orgId: string;
+    incidentId: number;
+    orgId: number;
     entries: ItimelineEntry[];
     createdAt: Date;
     updatedAt: Date;
@@ -22,7 +22,7 @@ const TimelineEntrySchema = new Schema(
     {
         type: {
             type: String,
-            enum: Object.values(IncidentStatusEnum),
+            enum: Object.values(IncidentEventTypeEnum),
             required: true
         },
         actorUserId: { type: String, default: null },
@@ -37,8 +37,8 @@ const TimelineEntrySchema = new Schema(
 
 const IncidentTimelineSchema = new Schema(
     {
-        incidentId: { type: String, required: true, unique: true },
-        orgId: { type: String, required: true, index: true },
+        incidentId: { type: Number, required: true, unique: true },
+        orgId: { type: Number, required: true, index: true },
         entries: {
             type: [TimelineEntrySchema],
             default: []
@@ -50,7 +50,7 @@ const IncidentTimelineSchema = new Schema(
     }
 );
 
-export const IncidentTimeline = mongoose.model<IIncidentTimeline>(
-    'IncidentTimeline',
+export const IncidentTimelines = mongoose.model<IIncidentTimeline>(
+    'IncidentTimelines',
     IncidentTimelineSchema
-)
+);

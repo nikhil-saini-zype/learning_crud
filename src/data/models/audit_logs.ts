@@ -18,7 +18,7 @@ export interface IRequestContext {
 }
 
 export interface IAuditLogs extends Document {
-    orgId: string | null;
+    orgId: number | null;
     actorUserId: string;
     actorSystemRole: SystemRoleEnum;
     actorOrgRole: OrgRoleEnum | null;
@@ -60,7 +60,7 @@ const RequestContextSchema = new Schema(
 
 const AuditLogSchema = new Schema(
     {
-        orgId: { type: String, index: true, default: null },
+        orgId: { type: Number, index: true, default: null },
         actorUserId: { type: String, required: true, index: true },
         actorSystemRole: {
             type: String,

@@ -37,6 +37,7 @@ enum Severity {
 enum IncidentStatus {
     TRIGGERED
     ACKNOWLEDGED
+    ESCALATED
     MITIGATED
     RESOLVED
 }
@@ -45,15 +46,15 @@ model Organisation {
     id                  Int            @id @default(autoincrement())
     name                String
     slug                String         @unique
-    montlyAlertQuota    Int            @default(1000)
+    monthlyAlertQuota   Int            @default(1000)
     isSuspended         Boolean        @default(false)
     
     createdAt           DateTime       @default(now())
     updatedAt           DateTime       @updatedAt
 
-    members OrgMember[]
-    services Service[]
-    incidents Incident[]
+    members             OrgMember[]
+    services            Service[]
+    incidents           Incident[]
 
     @@map("organisations")
 }
@@ -83,7 +84,7 @@ model RefreshToken {
     tokenHash           String         @unique
 
     createdAt           DateTime       @default(now())
-    expiredAt           DateTime
+    expiresAt           DateTime
     revokedAt           DateTime?
 
     user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -154,7 +155,7 @@ model Incident {
     severity             Severity         @default(SEV4)
     status               IncidentStatus   @default(TRIGGERED)
 
-    triggerAt            DateTime         @default(now())
+    triggeredAt          DateTime         @default(now())
     acknowledgedAt       DateTime?
     resolvedAt           DateTime?
 

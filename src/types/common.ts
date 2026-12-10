@@ -55,9 +55,13 @@ export enum RunbookStepTypeEnum {
     MANUAL_APPROVAL = 'MANUAL_APPROVAL'
 }
 
-export enum AlertSourcesEnum {
-    DATADOG = 'DATADOG',
-    SENTRY = 'SENTRY'
+export enum SuperAdminAlertTypeEnum {
+    ORG_QUOTA_CHANGED = 'ORG_QUOTA_CHANGED',
+    ORG_SUSPENDED = 'ORG_SUSPENDED',
+    USER_DEACTIVATED = 'USER_DEACTIVATED',
+    ROLE_ESCALATED = 'ROLE_ESCALATED',
+    SERVICE_DELETED = 'SERVICE_DELETED',
+    INCIDENT_FORCE_CLOSED = 'INCIDENT_FORCE_CLOSED'
 }
 
 export enum ErrorCodeEnum {

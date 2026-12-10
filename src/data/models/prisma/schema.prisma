@@ -149,7 +149,6 @@ model Incident {
     orgId                Int
     serviceId            Int
     assigneeId           String?
-    mongoAlertId         String           @unique
     fingerprint          String
     title                String
     severity             Severity         @default(SEV4)

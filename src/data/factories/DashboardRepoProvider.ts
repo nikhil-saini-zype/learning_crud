@@ -1,11 +1,9 @@
-import { getDashboardDatabase } from '../initializeDatabases.js';
-import { DashboardRepoMongo } from '../repositories/DashboardRepoMongo.js';
-import { IDashboardRepo } from '../repositories/interfaces/IDashboardRepo.js';
+import { AuditRepoMongo } from '../repositories/AuditRepoMongo.js';
+import { IMongoRepo } from '../repositories/interfaces/IMongoRepo.js';
 
 export class DashboardRepoProvider {
-    static getDashboardRepo(): IDashboardRepo {
-        const dashboardMongoDB = getDashboardDatabase();
-        const dashboardRepo: IDashboardRepo = new DashboardRepoMongo(dashboardMongoDB);
+    static getDashboardRepo(): IMongoRepo {
+        const dashboardRepo: IMongoRepo = new AuditRepoMongo();
 
         return dashboardRepo;
     }

@@ -4,7 +4,7 @@ import crypto from 'crypto';
 import mongoose from 'mongoose';
 import { faker } from '@faker-js/faker';
 
-import { Alerts } from '../models/alert.js';
+import { Alerts } from '../models/super_admin_alert.js';
 import { Runbooks } from '../models/runbook.js';
 import { AuditLogs } from '../models/audit_logs.js';
 import { IncidentTimelines, type ItimelineEntry } from '../models/indicent_timelines.js';

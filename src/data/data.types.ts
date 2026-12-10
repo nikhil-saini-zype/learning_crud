@@ -15,3 +15,8 @@ export type TPrismaUser = {
     createdAt: Date;
     updatedAt: Date;
 }
+
+export enum RequestHeadersEnum {
+    USER_AGENT= 'user-agent',
+    HOST = 'host'
+}

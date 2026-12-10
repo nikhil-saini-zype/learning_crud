@@ -1,7 +1,8 @@
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { appLogger } from '../logger.js';
 import { constants as httpConstants } from 'http2';
-import { AuthRepoProvider } from '../data/factories/AuthRepoProvider.js';
+import { MongoDbRepoProvider } from '../data/factories/MongoDbRepoProvider.js';
+import { TSuperAdminAlert } from '../apps/admin/admin.types.js';
 
 export const adminActivityAlertMiddleware = async (
     request: FastifyRequest,
@@ -12,11 +13,22 @@ export const adminActivityAlertMiddleware = async (
             return;
         }
 
-        const performedBy = request.curUser?.email;
+        const actorUserEmail = request.curUser?.email;
+        const actorSystemRole = request.curUser?.systemRole;
+        const ip = request.ip;
+        const orgId: number | null = null;
 
-        let message = '';
-        let actionType = '';
-        let impactedAppName = '';
+        let eventType = '';
+        let severity = '';
+        let targetResource = {
+            type: '',
+            id: ''
+        };
+        let summary = '';
+        let diff = {
+            before: '',
+            after: ''
+        }
 
         const url = request.url.split('?')[0];
         const method = request.method;
@@ -29,8 +41,22 @@ export const adminActivityAlertMiddleware = async (
                 return;
         }
 
-        const authRepo = AuthRepoProvider.getAuthRepo();
-        
+        if(!summary || summary.trim() === '') {
+            return;
+        }
+
+        const mongoDbRepo = MongoDbRepoProvider.getMongoDbRepo();
+        await mongoDbRepo.createSuperAdminAlert({
+            eventType,
+            severity,
+            actorUserEmail,
+            actorSystemRole,
+            orgId,
+            targetResource,
+            summary,
+            diff,
+            ip
+        } as TSuperAdminAlert);
     } catch(error) {
         appLogger.error(error, 'Unexpected error in adminActivityAlertMiddleware');
     }

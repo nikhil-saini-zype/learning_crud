@@ -4,13 +4,12 @@ import crypto from 'crypto';
 import mongoose from 'mongoose';
 import { faker } from '@faker-js/faker';
 
-import { Alerts } from '../models/super_admin_alert.js';
+import { SuperAdminAlerts } from '../models/super_admin_alert.js';
 import { Runbooks } from '../models/runbook.js';
 import { AuditLogs } from '../models/audit_logs.js';
 import { IncidentTimelines, type ItimelineEntry } from '../models/indicent_timelines.js';
 
 import {
-    AlertSourcesEnum,
     IncidentEventTypeEnum,
     OrgRoleEnum,
     RunbookStepTypeEnum,
@@ -39,8 +38,6 @@ const CONFIG = {
     INCIDENTS_PER_SERVICE: 5,
     AUDIT_LOGS: 30
 };
-
-const alertSources = Object.values(AlertSourcesEnum);
 
 function generatePolymorphicPayload(source: string) {
     switch(source) {
@@ -114,7 +111,7 @@ async function main() {
     await prismaClient.user.deleteMany();
 
     await Promise.all([
-        Alerts.deleteMany({}),
+        SuperAdminAlerts.deleteMany({}),
         Runbooks.deleteMany({}),
         AuditLogs.deleteMany({}),
         IncidentTimelines.deleteMany({}),

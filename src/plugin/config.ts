@@ -52,7 +52,7 @@ declare module 'fastify' {
     }
 
     interface FastifyRequest {
-        curUser?: TUser;
+        curUser: TUser | null;
     }
 }
 

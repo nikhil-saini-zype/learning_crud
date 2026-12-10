@@ -1,5 +1,6 @@
 import { FastifyInstance, FastifyPluginAsync, HTTPMethods, RouteOptions } from 'fastify';
 import { listUsers } from './handlers/ListUsersHandler.js';
+import { authenticateUserMiddleware } from '../../middleware/authenticateUserMiddleware.js';
 
 const authRoutes: RouteOptions[] = [
     {
@@ -8,7 +9,7 @@ const authRoutes: RouteOptions[] = [
         schema: {
 
         },
-        preHandler: [],
+        preHandler: [authenticateUserMiddleware],
         handler: listUsers
     }
 ];

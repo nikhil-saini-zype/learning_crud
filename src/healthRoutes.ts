@@ -1,5 +1,6 @@
 import { RouteOptions, HTTPMethods, FastifyPluginAsync, FastifyInstance, FastifyRequest } from 'fastify';
 import { HealthResponseSchema, EchoBodySchema, EchoReturnSchema, TEchoBodySchema } from './types/healthTypes.js';
+import { authenticateUserMiddleware } from './middleware/authenticateUserMiddleware.js';
 
 const healthRoutes: RouteOptions[] = [
     {
@@ -28,7 +29,7 @@ const healthRoutes: RouteOptions[] = [
                 200: EchoReturnSchema
             }
         },
-        preHandler: [],
+        preHandler: [authenticateUserMiddleware],
         handler: async (request: FastifyRequest) => {
             const { message, count = 1 } = request.body as TEchoBodySchema;
             return { received: message, count };

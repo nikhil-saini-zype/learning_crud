@@ -14,9 +14,9 @@ export interface IDiff {
 export interface ISuperAdminAlert extends Document {
     eventType: SuperAdminAlertTypeEnum;
     severity: SeverityEnum | null;
-    actorUserId: string;
-    actorSystemRole: string;
-    orgId: string | null;
+    actorUserEmail: string;
+    actorSystemRole: SystemRoleEnum;
+    orgId?: number | null;
     targetResource: ITargetResource;
     summary: string;
     diff?: IDiff;
@@ -55,13 +55,13 @@ const SuperAdminAlertSchema = new Schema(
             enum: Object.values(SeverityEnum),
             default: "SEV4"
         },
-        actorUserId: { type: String, required: true, index: true },
+        actorUserEmail: { type: String, required: true, index: true },
         actorSystemRole: {
             type: String,
             enum: Object.values(SystemRoleEnum),
             required: true
         },
-        orgId: { type: String, default: null, index: true },
+        orgId: { type: Number, default: null, index: true },
         targetResource: {
             type: TargetResourceSchema,
             required: true

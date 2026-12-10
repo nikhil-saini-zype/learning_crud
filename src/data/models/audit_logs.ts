@@ -12,7 +12,7 @@ export interface IAuditLogs extends Document {
     updateObject: unknown | null;
     responseStatusCode: number | null;
     requestTimeStamp: Date;
-    responseTime: number;
+    responseTimeMS: number;
     userName: string;
     userEmail: string;
     userSystemRole: string;
@@ -34,7 +34,7 @@ const AuditLogSchema = new Schema(
         updateObject: { type: Schema.Types.Mixed },
         responseStatusCode: { type: Number, index: true },
         requestTimeStamp: { type: Date, required: true },
-        responseTime: { type: Number, required: true },
+        responseTimeMS: { type: Number, required: true },
         userName: { type: String, required: true, index: true },
         userEmail: { type: String, required: true },
         userSystemRole: { type: String, required: true },
